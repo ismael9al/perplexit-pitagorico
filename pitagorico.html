@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Letra → Número Pitagórico</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { font-size: 16px; padding: 4px 8px; }
+    #resultado { margin-top: 15px; font-size: 18px; }
+    .numero { margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Transformar letras em números pitagóricos</h2>
+
+  <label for="palavra">Digite uma palavra ou nome:</label><br>
+  <input type="text" id="palavra" placeholder="Ex.: Josney da Selva">
+  <button onclick="converter()">Converter</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    // Tabela pitagórica: 1 a 9
+    const mapaPitagorico = {
+      A: 1, J: 1, S: 1,
+      B: 2, K: 2, T: 2,
+      C: 3, L: 3, U: 3,
+      D: 4, M: 4, V: 4,
+      E: 5, N: 5, W: 5,
+      F: 6, O: 6, X: 6,
+      G: 7, P: 7, Y: 7,
+      H: 8, Q: 8, Z: 8,
+      I: 9, R: 9
+    };
+
+    function converter() {
+      const input = document.getElementById('palavra').value;
+      const apenasLetras = input
+        .toUpperCase()
+        .normalize('NFD')                // tira acentos
+        .replace(/[^A-Z]/g, '');         // remove não letras
+
+      const numeros = [];
+      for (const letra of apenasLetras) {
+        const valor = mapaPitagorico[letra] || 0;
+        numeros.push(valor);
+      }
+
+      const resultadoDiv = document.getElementById('resultado');
+
+      if (!apenasLetras) {
+        resultadoDiv.textContent = 'Digite pelo menos uma letra válida.';
+        return;
+      }
+
+      const soma = numeros.reduce((acc, n) => acc + n, 0);
+
+      resultadoDiv.innerHTML =
+        '<p>Letras usadas: ' + apenasLetras.split('').join(' ') + '</p>' +
+        '<p>Números pitagóricos de cada letra:</p>' +
+        '<p>' + numeros.map(n => '<span class="numero">' + n + '</span>').join('') + '</p>' +
+        '<p>Soma total: ' + soma + '</p>';
+    }
+  </script>
+</body>
+</html>
